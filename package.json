@@ -1,0 +1,38 @@
+{
+  "name": "micro-frontend-demo",
+  "version": "1.0.0",
+  "description": "Production-ready micro-frontend architecture using Vite, React, and Module Federation",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd shared && npm install && cd ../admin-app && npm install && cd ../web-app && npm install && cd ../host-app && npm install",
+    "dev:shared": "cd shared && npm run dev",
+    "dev:admin": "cd admin-app && npm run dev",
+    "dev:web": "cd web-app && npm run dev",
+    "dev:host": "cd host-app && npm run dev",
+    "dev": "concurrently \"npm run dev:shared\" \"npm run dev:admin\" \"npm run dev:web\" \"npm run dev:host\"",
+    "build:shared": "cd shared && npm run build",
+    "build:admin": "cd admin-app && npm run build",
+    "build:web": "cd web-app && npm run build",
+    "build:host": "cd host-app && npm run build",
+    "build": "npm run build:shared && npm run build:admin && npm run build:web && npm run build:host",
+    "clean": "rm -rf node_modules shared/node_modules admin-app/node_modules web-app/node_modules host-app/node_modules shared/dist admin-app/dist web-app/dist host-app/dist"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "shared",
+    "admin-app", 
+    "web-app",
+    "host-app"
+  ],
+  "keywords": [
+    "micro-frontend",
+    "module-federation",
+    "vite",
+    "react",
+    "architecture"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
